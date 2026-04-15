@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Verb Tense Master - Page 1</title>
+
+    <style>
+        :root {
+            --primary-color: #4834d4;
+            --present-color: #6ab04c;
+            --continuous-color: #f0932b;
+            --past-color: #eb4d4b;
+            --bg-color: #f6f9fc;
+            --font-stack: "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            font-family: var(--font-stack);
+            background-color: var(--bg-color);
+            overflow: hidden;
+        }
+
+        .header-container {
+            width: 100%;
+            padding-top: 20px;
+            padding-bottom: 10px;
+            text-align: center;
+            background-color: var(--bg-color);
+        }
+
+        .header-title {
+            font-size: 20px; 
+            color: var(--primary-color); 
+            font-weight: bold;
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .progress {
+            display: inline-block;
+            font-size: 14px; 
+            color: #636e72; 
+            background: #fff;
+            padding: 6px 18px; 
+            border-radius: 20px; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            font-weight: 600;
+        }
+
+        #game-screen {
+            height: calc(100% - 100px);
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center; 
+            gap: 25px;
+            padding-bottom: 20px;
+        }
+
+        .card-container {
+            width: 330px; 
+            height: 440px; 
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d; position: relative; cursor: pointer;
+        }
+
+        .card-inner.is-flipped { transform: rotateY(180deg); }
+
+        .card-face {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; border-radius: 35px;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; padding: 30px; box-sizing: border-box;
+            border: 8px solid white; box-shadow: 0 15px 40px rgba(72, 52, 212, 0.12);
+        }
+
+        .card-front { background: linear-gradient(135deg, #686de0, #4834d4); color: white; }
+        .base-word { font-size: 46px; font-weight: 800; text-align: center; word-break: break-word; }
+        .tap-hint { margin-top: 25px; font-size: 13px; opacity: 0.85; background: rgba(255,255,255,0.2); padding: 6px 16px; border-radius: 20px; }
+
+        .card-back { background: white; transform: rotateY(180deg); color: #2d3436; }
+        
+        .tense-row {
+            width: 100%; margin-bottom: 18px; text-align: left;
+            padding: 12px 15px; border-radius: 18px; transition: background 0.2s;
+            border: 1px solid #f1f2f6;
+        }
+        .tense-row:active { background: #f8f9fa; }
+
+        .tense-label { font-size: 11px; font-weight: bold; text-transform: uppercase; margin-bottom: 4px; display: block; }
+        .tense-value { font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
+        
+        .label-present { color: var(--present-color); }
+        .label-continuous { color: var(--continuous-color); }
+        .label-past { color: var(--past-color); }
+
+        .speaker-icon { font-size: 18px; background: #f1f2f6; padding: 6px; border-radius: 50%; }
+
+        .controls { display: flex; gap: 12px; width: 330px; }
+        .btn-nav {
+            flex: 1; padding: 16px; border-radius: 20px; border: none;
+            background: white; color: var(--primary-color); font-weight: bold;
+            box-shadow: 0 4px 0 #dfe6e9; cursor: pointer; font-size: 15px;
+        }
+        .btn-nav:active { transform: translateY(3px); box-shadow: 0 1px 0 #dfe6e9; }
+        .btn-main { background: var(--primary-color); color: white; box-shadow: 0 4px 0 #30228f; }
+    </style>
+</head>
+
+<body>
+
+<div class="header-container">
+    <div class="header-title">P4 Tense Master - Page 1 ⚡</div>
+    <div class="progress" id="progress-text">Word 1 / 33</div>
+</div>
+
+<div id="game-screen">
+    <div class="card-container">
+        <div class="card-inner" id="main-card" onclick="flipCard()">
+            <div class="card-face card-front">
+                <div style="font-size: 15px; margin-bottom: 15px; font-weight: 300;" id="word-no">No. 1</div>
+                <div class="base-word" id="front-word">achieve</div>
+                <div class="tap-hint">Tap to see Tenses 👆</div>
+            </div>
+
+            <div class="card-face card-back">
+                <div class="tense-row" onclick="speakTense(event, 0)">
+                    <span class="tense-label label-present">Simple Present</span>
+                    <div class="tense-value">
+                        <span id="present-val">achieve (achieves)</span>
+                        <span class="speaker-icon">🔊</span>
+                    </div>
+                </div>
+                <div class="tense-row" onclick="speakTense(event, 1)">
+                    <span class="tense-label label-continuous">Present Continuous</span>
+                    <div class="tense-value">
+                        <span id="continuous-val">achieving</span>
+                        <span class="speaker-icon">🔊</span>
+                    </div>
+                </div>
+                <div class="tense-row" onclick="speakTense(event, 2)">
+                    <span class="tense-label label-past">Simple Past</span>
+                    <div class="tense-value">
+                        <span id="past-val">achieved</span>
+                        <span class="speaker-icon">🔊</span>
+                    </div>
+                </div>
+                <div style="font-size: 11px; color: #b2bec3; margin-top: 5px;">Listen and Learn 🎧</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-nav" onclick="prevCard(event)">Prev</button>
+        <button class="btn-nav btn-main" onclick="speakRoot(event)">Root Sound</button>
+        <button class="btn-nav" onclick="nextCard(event)">Next</button>
+    </div>
+</div>
+
+<script>
+const tenseData = [
+    { no: 1, root: "achieve", present: "achieve (achieves)", continuous: "achieving", past: "achieved" },
+    { no: 2, root: "answer", present: "answer (answers)", continuous: "answering", past: "answered" },
+    { no: 3, root: "argue", present: "argue (argues)", continuous: "arguing", past: "argued" },
+    { no: 4, root: "ask", present: "ask (asks)", continuous: "asking", past: "asked" },
+    { no: 5, root: "be", present: "am / is / are", continuous: "being", past: "was / were" },
+    { no: 6, root: "become", present: "become (becomes)", continuous: "becoming", past: "became" },
+    { no: 7, root: "believe", present: "believe (believes)", continuous: "believing", past: "believed" },
+    { no: 8, root: "break", present: "break (breaks)", continuous: "breaking", past: "broke" },
+    { no: 9, root: "bring", present: "bring (brings)", continuous: "bringing", past: "brought" },
+    { no: 10, root: "buy", present: "buy (buys)", continuous: "buying", past: "bought" },
+    { no: 11, root: "call", present: "call (calls)", continuous: "calling", past: "called" },
+    { no: 12, root: "care", present: "care (cares)", continuous: "caring", past: "cared" },
+    { no: 13, root: "catch", present: "catch (catches)", continuous: "catching", past: "caught" },
+    { no: 14, root: "celebrate", present: "celebrate (celebrates)", continuous: "celebrating", past: "celebrated" },
+    { no: 15, root: "change", present: "change (changes)", continuous: "changing", past: "changed" },
+    { no: 16, root: "choose", present: "choose (chooses)", continuous: "choosing", past: "chose" },
+    { no: 17, root: "come", present: "come (comes)", continuous: "coming", past: "came" },
+    { no: 18, root: "comfort", present: "comfort (comforts)", continuous: "comforting", past: "comforted" },
+    { no: 19, root: "complete", present: "complete (completes)", continuous: "completing", past: "completed" },
+    { no: 20, root: "cut", present: "cut (cuts)", continuous: "cutting", past: "cut" },
+    { no: 21, root: "dance", present: "dance (dances)", continuous: "dancing", past: "danced" },
+    { no: 22, root: "decorate", present: "decorate (decorates)", continuous: "decorating", past: "decorated" },
+    { no: 23, root: "deliver", present: "deliver (delivers)", continuous: "delivering", past: "delivered" },
+    { no: 24, root: "do", present: "do (does)", continuous: "doing", past: "did" },
+    { no: 25, root: "draw", present: "draw (draws)", continuous: "drawing", past: "drew" },
+    { no: 26, root: "drink", present: "drink (drinks)", continuous: "drinking", past: "drank" },
+    { no: 27, root: "eat", present: "eat (eats)", continuous: "eating", past: "ate" },
+    { no: 28, root: "enjoy", present: "enjoy (enjoys)", continuous: "enjoying", past: "enjoyed" },
+    { no: 29, root: "exchange", present: "exchange (exchanges)", continuous: "exchanging", past: "exchanged" },
+    { no: 30, root: "fail", present: "fail (fails)", continuous: "failing", past: "failed" },
+    { no: 31, root: "fall", present: "fall (falls)", continuous: "falling", past: "fell" },
+    { no: 32, root: "feel", present: "feel (feels)", continuous: "feeling", past: "felt" },
+    { no: 33, root: "fight", present: "fight (fights)", continuous: "fighting", past: "fought" }
+];
+
+let currentIndex = 0;
+const synth = window.speechSynthesis;
+
+function speak(text) {
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.85;
+    synth.speak(u);
+}
+
+function speakRoot(e) {
+    if (e) e.stopPropagation();
+    speak(tenseData[currentIndex].root);
+}
+
+function speakTense(e, typeIdx) {
+    if (e) e.stopPropagation();
+    const item = tenseData[currentIndex];
+    const texts = [item.present, item.continuous, item.past];
+    let textToSpeak = texts[typeIdx].replace(/\(.*\)/, "").replace("/", "or");
+    speak(textToSpeak);
+}
+
+function updateCard() {
+    const item = tenseData[currentIndex];
+    const cardInner = document.getElementById("main-card");
+    cardInner.classList.remove("is-flipped");
+    
+    setTimeout(() => {
+        document.getElementById("word-no").innerText = `No. ${item.no}`;
+        document.getElementById("front-word").innerText = item.root;
+        document.getElementById("present-val").innerText = item.present;
+        document.getElementById("continuous-val").innerText = item.continuous;
+        document.getElementById("past-val").innerText = item.past;
+        document.getElementById("progress-text").innerText = `Word ${item.no} / 33`;
+    }, 150);
+}
+
+function flipCard() {
+    const card = document.getElementById("main-card");
+    const isFlipped = card.classList.toggle("is-flipped");
+    if (isFlipped) {
+        speak(tenseData[currentIndex].root);
+    }
+}
+
+function nextCard(e) { 
+    if (e) e.stopPropagation(); 
+    if (currentIndex < tenseData.length - 1) { 
+        currentIndex++; 
+        updateCard(); 
+    } 
+}
+
+function prevCard(e) { 
+    if (e) e.stopPropagation(); 
+    if (currentIndex > 0) { 
+        currentIndex--; 
+        updateCard(); 
+    } 
+}
+
+updateCard();
+</script>
+
+</body>
+</html>
